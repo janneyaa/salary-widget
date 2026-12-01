@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Salary Widget 配色方案预览</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #e8e6df;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,200,180,0.3), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(180,200,255,0.3), transparent 50%);
+    min-height: 100vh;
+    padding: 40px 32px;
+    font-family: -apple-system, 'PingFang SC', sans-serif;
+    color: #2a2a2a;
+  }
+
+  h1 {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .intro {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 36px;
+    max-width: 640px;
+    line-height: 1.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+    max-width: 1400px;
+  }
+
+  .scheme {
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(0,0,0,0.04);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+
+  .scheme-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+  .scheme-mood {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* Widget sample */
+  .widget-preview {
+    width: 240px;
+    height: 180px;
+    border-radius: 16px;
+    padding: 12px 16px;
+    position: relative;
+    margin: 0 auto 20px;
+    overflow: hidden;
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .amount {
+    font-size: 28px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 14px;
+    margin-top: 2px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+  .info-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .divider {
+    height: 1px;
+    margin: 10px 0 8px;
+  }
+
+  .month-amount {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .status {
+    font-size: 10px;
+    margin-top: 8px;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  .config-btn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 12px;
+  }
+
+  /* Falling bill emoji for context */
+  .bill-demo {
+    position: absolute;
+    top: 20px;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  /* Color palette strip */
+  .palette {
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .swatch-chip {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .swatch-label {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 0.3px;
+  }
+
+  .reason {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+  }
+  .reason strong {
+    color: #222;
+  }
+
+  /* ============== 方案 A: 红包喜气 ============== */
+  .scheme-A .widget-preview {
+    background: linear-gradient(135deg, #e63946 0%, #c9202b 60%, #a01822 100%);
+    box-shadow: 0 8px 28px rgba(230, 57, 70, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.15),
+                inset 0 0 0 1px rgba(255,220,100,0.25);
+  }
+  .scheme-A .label { color: rgba(255, 230, 180, 0.85); }
+  .scheme-A .amount {
+    color: #ffe066;
+    text-shadow: 0 2px 10px rgba(255,180,80,0.5),
+                 0 0 20px rgba(255,220,100,0.3);
+  }
+  .scheme-A .info-label { color: rgba(255,220,200,0.6); }
+  .scheme-A .info-value { color: #fff4cc; }
+  .scheme-A .divider { background: rgba(255, 220, 100, 0.25); }
+  .scheme-A .month-amount { color: #ffe066; }
+  .scheme-A .status { color: rgba(255,220,180,0.5); }
+  .scheme-A .config-btn { color: rgba(255,230,180,0.6); }
+
+  /* ============== 方案 B: 奶油糖果 ============== */
+  .scheme-B .widget-preview {
+    background: linear-gradient(135deg, #fff5e6 0%, #ffe8d1 50%, #ffd9b8 100%);
+    box-shadow: 0 8px 28px rgba(255, 180, 120, 0.25),
+                inset 0 1px 0 rgba(255,255,255,0.8),
+                inset 0 0 0 1px rgba(255,180,120,0.2);
+  }
+  .scheme-B .label { color: #a0725a; }
+  .scheme-B .amount {
+    color: #ff6b35;
+    text-shadow: 0 2px 4px rgba(255,107,53,0.2);
+  }
+  .scheme-B .info-label { color: #b89582; }
+  .scheme-B .info-value { color: #5a3e2e; }
+  .scheme-B .divider { background: rgba(160, 114, 90, 0.15); }
+  .scheme-B .month-amount { color: #d84315; }
+  .scheme-B .status { color: #c89982; }
+  .scheme-B .config-btn { color: #b89582; }
+
+  /* ============== 方案 C: Supercell 金币宝箱 ============== */
+  .scheme-C .widget-preview {
+    background: linear-gradient(145deg, #2d5aa0 0%, #1e3a6f 55%, #122548 100%);
+    box-shadow: 0 8px 28px rgba(30, 58, 111, 0.5),
+                inset 0 2px 0 rgba(140, 180, 255, 0.3),
+                inset 0 -2px 0 rgba(0,0,0,0.3),
+                inset 0 0 0 2px rgba(255, 210, 80, 0.4);
+  }
+  .scheme-C .label {
+    color: #ffd54a;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+  }
+  .scheme-C .amount {
+    color: #ffe066;
+    text-shadow: 0 2px 0 #c89100,
+                 0 3px 0 #8a6300,
+                 0 4px 8px rgba(0,0,0,0.5),
+                 0 0 20px rgba(255,220,100,0.4);
+    font-weight: 900;
+  }
+  .scheme-C .info-label { color: #8fb3e0; font-weight: 600; }
+  .scheme-C .info-value { color: #ffe88a; }
+  .scheme-C .divider { background: rgba(255, 210, 80, 0.3); height: 2px; }
+  .scheme-C .month-amount {
+    color: #ffd54a;
+    text-shadow: 0 1px 0 #8a6300;
+  }
+  .scheme-C .status { color: #7a9bc4; font-weight: 600; }
+  .scheme-C .config-btn { color: #ffd54a; }
+
+  /* ============== 方案 D: 治愈马卡龙 ============== */
+  .scheme-D .widget-preview {
+    background: linear-gradient(135deg, #a8e6cf 0%, #88d8c0 50%, #68c8a8 100%);
+    box-shadow: 0 8px 28px rgba(104, 200, 168, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.5),
+                inset 0 0 0 1px rgba(255,255,255,0.2);
+  }
+  .scheme-D .label { color: #2d6a54; }
+  .scheme-D .amount {
+    color: #ff6b9d;
+    text-shadow: 0 2px 8px rgba(255,107,157,0.3);
+  }
+  .scheme-D .info-label { color: #4a8574; }
+  .scheme-D .info-value { color: #1e4a3a; font-weight: 700; }
+  .scheme-D .divider { background: rgba(45, 106, 84, 0.2); }
+  .scheme-D .month-amount { color: #e91e63; }
+  .scheme-D .status { color: #4a8574; }
+  .scheme-D .config-btn { color: #4a8574; }
+
+  /* Decorative elements per scheme */
+  .scheme-A::before {
+    content: '🧧';
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    opacity: 0.15;
+    transform: rotate(15deg);
+  }
+  .scheme-C::before {
+    content: '👑';
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    opacity: 0.12;
+  }
+  .scheme-D::before {
+    content: '🐷';
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    opacity: 0.15;
+  }
+  .scheme-B::before {
+    content: '🍬';
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 36px;
+    opacity: 0.2;
+  }
+  .scheme { position: relative; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<h1>Salary Widget · 4 套配色方案</h1>
+<p class="intro">
+  当前"深灰 + 金色"偏科技严肃，像公司 KPI 看板。以下 4 套方向都朝"喜庆 / 轻松 / 挣钱爽"走，每套有它的性格。看完告诉我选哪个（或"混搭 A 的红 + C 的金描边"也行）。
+</p>
+
+<div class="grid">
+
+<!-- ============== 方案 A ============== -->
+<div class="scheme scheme-A">
+  <div class="scheme-name">A · 新年红包</div>
+  <div class="scheme-mood">喜庆 · 吉利 · 到账感</div>
+
+  <div class="widget-preview">
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127.45</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">时薪 ¥22.37/h</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:linear-gradient(135deg,#e63946,#a01822);"></div><div class="swatch-label">背景</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#ffe066;"></div><div class="swatch-label">金额</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#fff4cc;"></div><div class="swatch-label">数据</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:rgba(255,220,100,0.6);border:1px solid rgba(0,0,0,0.1);"></div><div class="swatch-label">分隔线</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>为什么选它：</strong>把工资视觉和"红包"、"过年发钱"、"到账"的文化记忆直接挂钩。中国人看见红底金字第一反应就是"我拿钱了"——这个联想比金币更本能。钞票 💵 💰 在红底上飘下来会像红包雨。
+    <br><br>
+    <strong>注意：</strong>红色容易"燥"，所以我压暗了底色（从正红压到酒红），金色也不是刺眼的纯金而是偏奶油金，长时间看不累。
+  </div>
+</div>
+
+<!-- ============== 方案 B ============== -->
+<div class="scheme scheme-B">
+  <div class="scheme-name">B · 奶油糖果</div>
+  <div class="scheme-mood">轻松 · 治愈 · 不想上班</div>
+
+  <div class="widget-preview">
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127.45</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">时薪 ¥22.37/h</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:linear-gradient(135deg,#fff5e6,#ffd9b8);"></div><div class="swatch-label">背景</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#ff6b35;"></div><div class="swatch-label">金额</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#5a3e2e;"></div><div class="swatch-label">数据</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#d84315;"></div><div class="swatch-label">月度</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>为什么选它：</strong>浅色调 + 橘色金额，像一杯焦糖拿铁。不"爽感式"兴奋，而是"舒服地挣钱"——适合你觉得"上班好难捱"时看一眼就被温柔抚慰的那种。
+    <br><br>
+    <strong>注意：</strong>浅色方案在白色桌面上透明感稍差，需要留一点点底色区分；在深色壁纸上会非常跳。适合大部分时间白天用的人。
+  </div>
+</div>
+
+<!-- ============== 方案 C ============== -->
+<div class="scheme scheme-C">
+  <div class="scheme-name">C · Supercell 金币宝箱</div>
+  <div class="scheme-mood">游戏感 · 爽感最强 · 成就弹窗</div>
+
+  <div class="widget-preview">
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">时薪 ¥22.37/h</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:linear-gradient(145deg,#2d5aa0,#122548);"></div><div class="swatch-label">背景</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#ffe066;"></div><div class="swatch-label">金额</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#ffd54a;"></div><div class="swatch-label">标题</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#8fb3e0;"></div><div class="swatch-label">数据</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>为什么选它：</strong>部落冲突/皇室战争里得到金币/宝石时的 UI 就是这样——深蓝底 + 金色描边 + 厚实的立体金字。当你在屏幕角看到这个 widget，潜意识会觉得"我在打游戏升级，不是在上班"。
+    <br><br>
+    <strong>最大的差异：</strong>金额数字用多层投影做成"立体金币字"，有物理重量感。配上你要的钞票飘落 / 烟花喷射，像完整的 RPG 爆装动画。<strong>如果你要爽感 MAX 就选它。</strong>
+  </div>
+</div>
+
+<!-- ============== 方案 D ============== -->
+<div class="scheme scheme-D">
+  <div class="scheme-name">D · 治愈马卡龙</div>
+  <div class="scheme-mood">清新 · 可爱 · 像小猪存钱罐</div>
+
+  <div class="widget-preview">
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127.45</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">时薪 ¥22.37/h</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:linear-gradient(135deg,#a8e6cf,#68c8a8);"></div><div class="swatch-label">背景</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#ff6b9d;"></div><div class="swatch-label">金额</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#1e4a3a;"></div><div class="swatch-label">数据</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#e91e63;"></div><div class="swatch-label">月度</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>为什么选它：</strong>薄荷绿 + 樱花粉的撞色，像儿童储蓄罐或早教 app。金额用粉色不是金色，反而显得"钱是甜的、是小确幸"——不像方案 C 那样炫耀财富，更像"今天又开心存了点"。
+    <br><br>
+    <strong>适合：</strong>你是女生 / 不喜欢太土豪的视觉 / 桌面整体是浅色或极简风。<strong>和整体 Mac 的毛玻璃风最协调。</strong>
+  </div>
+</div>
+
+</div>
+
+<div style="margin-top:48px;padding:24px;background:rgba(255,255,255,0.5);border-radius:12px;max-width:900px;font-size:13px;line-height:1.7;">
+  <strong>⚡ 我个人的推荐排序</strong>（按"喜庆+挣钱爽"打分）：<br>
+  1. 🥇 <strong>方案 C（Supercell 金币）</strong> — 游戏爽感最强，钞票动画在上面最燃<br>
+  2. 🥈 <strong>方案 A（红包）</strong> — 最直接的"到账"文化联想，但红色久看会累<br>
+  3. 🥉 <strong>方案 D（马卡龙）</strong> — 最治愈最轻松，不走爽感路线<br>
+  4. <strong>方案 B（奶油）</strong> — 最温柔，最"不想上班时的止疼药"<br>
+  <br>
+  告诉我选哪个（或者"把 A 的红色 + C 的立体金字"这种混搭），我就开动手改代码。
+</div>
+
+</body>
+</html>
