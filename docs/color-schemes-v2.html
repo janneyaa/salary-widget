@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Salary Widget · 手绘童趣风配色</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Patrick+Hand&family=Shadows+Into+Light&family=Gaegu:wght@400;700&family=Kalam:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #faf6ee;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(255,220,200,0.4), transparent 40%),
+      radial-gradient(circle at 85% 65%, rgba(200,220,240,0.4), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(220,240,220,0.3), transparent 50%);
+    min-height: 100vh;
+    padding: 40px 32px;
+    font-family: 'Patrick Hand', 'PingFang SC', sans-serif;
+    color: #4a3f36;
+  }
+
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 36px;
+    font-weight: 700;
+    color: #5a4a3e;
+    margin-bottom: 4px;
+  }
+  .intro {
+    font-size: 14px;
+    color: #887a6a;
+    margin-bottom: 36px;
+    max-width: 680px;
+    line-height: 1.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    max-width: 1400px;
+  }
+
+  .scheme {
+    background: rgba(255,253,246,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 24px;
+    border: 1.5px dashed rgba(100,80,60,0.15);
+    position: relative;
+  }
+
+  .scheme-name {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    font-weight: 700;
+    color: #4a3f36;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+  }
+  .scheme-mood {
+    font-family: 'Patrick Hand';
+    font-size: 13px;
+    color: #a89585;
+    margin-bottom: 20px;
+  }
+
+  /* Widget sample */
+  .widget-preview {
+    width: 240px;
+    height: 180px;
+    border-radius: 18px;
+    padding: 14px 18px;
+    position: relative;
+    margin: 0 auto 20px;
+    overflow: hidden;
+  }
+
+  .label {
+    font-size: 11px;
+    margin-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'Patrick Hand';
+    letter-spacing: 0.3px;
+  }
+
+  .amount {
+    font-family: 'Caveat', 'Patrick Hand', cursive;
+    font-size: 36px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    margin-bottom: 4px;
+    letter-spacing: 0px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 14px;
+    margin-top: 4px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-family: 'Patrick Hand';
+  }
+  .info-value {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 手绘波浪分隔线 */
+  .divider {
+    margin: 8px 0 6px;
+    height: 6px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'><path d='M0 3 Q 5 0 10 3 T 20 3 T 30 3 T 40 3 T 50 3 T 60 3 T 70 3 T 80 3 T 90 3 T 100 3' fill='none' stroke='currentColor' stroke-width='1' stroke-linecap='round'/></svg>");
+    background-size: 30px 6px;
+    background-repeat: repeat-x;
+    background-position: center;
+    opacity: 0.4;
+  }
+
+  .month-amount {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .status {
+    font-size: 11px;
+    margin-top: 8px;
+    text-align: center;
+    font-family: 'Patrick Hand';
+    font-style: italic;
+  }
+
+  .config-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 11px;
+  }
+
+  /* 手绘装饰元素 */
+  .doodle {
+    position: absolute;
+    font-size: 14px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* 调色板 */
+  .palette {
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .swatch { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .swatch-chip {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(100,80,60,0.1);
+  }
+  .swatch-label {
+    font-size: 10px;
+    color: #a89585;
+    font-family: 'Patrick Hand';
+  }
+
+  .reason {
+    font-size: 13px;
+    color: #6a5a4e;
+    line-height: 1.6;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px dashed rgba(100,80,60,0.12);
+    font-family: 'Patrick Hand';
+  }
+  .reason strong {
+    color: #3a2f26;
+    font-weight: 700;
+  }
+
+  /* ============== 方案 A: 奶油米白 ============== */
+  .scheme-A .widget-preview {
+    background: #fdfbf4;
+    box-shadow:
+      0 4px 20px rgba(180,150,110,0.15),
+      inset 0 0 0 1.5px #e8dcc5;
+  }
+  .scheme-A .label { color: #a08a6e; }
+  .scheme-A .amount { color: #c45a3e; }
+  .scheme-A .info-label { color: #b8a08a; }
+  .scheme-A .info-value { color: #6a5a48; }
+  .scheme-A .divider { color: #c8b89a; }
+  .scheme-A .month-amount { color: #6b89b5; }
+  .scheme-A .status { color: #a89580; }
+  .scheme-A .config-btn { color: #c8b89a; }
+
+  /* ============== 方案 B: 薄荷牛奶 ============== */
+  .scheme-B .widget-preview {
+    background: #f4f7ee;
+    box-shadow:
+      0 4px 20px rgba(140,160,120,0.15),
+      inset 0 0 0 1.5px #d4dec8;
+  }
+  .scheme-B .label { color: #8ba085; }
+  .scheme-B .amount { color: #5a8070; }
+  .scheme-B .info-label { color: #a8b8a0; }
+  .scheme-B .info-value { color: #4a5e48; }
+  .scheme-B .divider { color: #a8c0a0; }
+  .scheme-B .month-amount { color: #c27a8a; }
+  .scheme-B .status { color: #8ba085; }
+  .scheme-B .config-btn { color: #a8c0a0; }
+
+  /* ============== 方案 C: 淡粉小猫 ============== */
+  .scheme-C .widget-preview {
+    background: #fdf4f1;
+    box-shadow:
+      0 4px 20px rgba(220,160,140,0.15),
+      inset 0 0 0 1.5px #ead4cb;
+  }
+  .scheme-C .label { color: #b08880; }
+  .scheme-C .amount { color: #c8584a; }
+  .scheme-C .info-label { color: #c0a098; }
+  .scheme-C .info-value { color: #6a4a42; }
+  .scheme-C .divider { color: #d8b8ae; }
+  .scheme-C .month-amount { color: #a07890; }
+  .scheme-C .status { color: #b89890; }
+  .scheme-C .config-btn { color: #d8b8ae; }
+
+  /* ============== 方案 D: 蓝天白云 ============== */
+  .scheme-D .widget-preview {
+    background: #f1f5f9;
+    box-shadow:
+      0 4px 20px rgba(140,170,200,0.2),
+      inset 0 0 0 1.5px #cedbe6;
+  }
+  .scheme-D .label { color: #7a90a8; }
+  .scheme-D .amount { color: #4a7090; }
+  .scheme-D .info-label { color: #a0b0c0; }
+  .scheme-D .info-value { color: #425668; }
+  .scheme-D .divider { color: #a0b8d0; }
+  .scheme-D .month-amount { color: #d08858; }
+  .scheme-D .status { color: #8aa0b8; }
+  .scheme-D .config-btn { color: #a0b8d0; }
+
+</style>
+</head>
+<body>
+
+<h1>Salary Widget · 手绘童趣风</h1>
+<p class="intro">
+  降饱和、柔色、手绘波浪线分隔、手写体数字。像翻开童书或便签贴纸一样，第一眼轻松。
+  每套都保持了"数字一眼能找到"的可读性——手写不等于读不清。
+</p>
+
+<div class="grid">
+
+<!-- ============== 方案 A ============== -->
+<div class="scheme scheme-A">
+  <div class="scheme-name">A · 奶油便签</div>
+  <div class="scheme-mood">米白底 + 手写陶土红 · 温温的早晨</div>
+
+  <div class="widget-preview">
+    <span class="doodle" style="top:6px;left:14px;color:#c8b89a;">✦</span>
+    <span class="doodle" style="bottom:18px;right:14px;color:#c8b89a;font-size:12px;">· · ·</span>
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127.45</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">— 时薪 ¥22.37/h —</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:#fdfbf4;"></div><div class="swatch-label">米白</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#c45a3e;"></div><div class="swatch-label">陶红</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#6b89b5;"></div><div class="swatch-label">月色蓝</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#c8b89a;"></div><div class="swatch-label">奶咖</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#6a5a48;"></div><div class="swatch-label">主文字</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>像什么：</strong>O'feeling 那只猫咪 app 的基底色就是这个——米白 + 陶土红。数字一个颜色、月累计换个颜色（蓝），有信息层级又不打架。<br><br>
+    <strong>为什么选它：</strong>你发的 Kakao 小狗海报也是这个米白底色。<strong>最像"贴在冰箱上的便签"</strong>——温温的，不吵，低饱和但有性格。
+  </div>
+</div>
+
+<!-- ============== 方案 B ============== -->
+<div class="scheme scheme-B">
+  <div class="scheme-name">B · 薄荷牛奶</div>
+  <div class="scheme-mood">嫩绿 + 淡粉跳色 · 像草地野餐</div>
+
+  <div class="widget-preview">
+    <span class="doodle" style="top:6px;left:14px;color:#a8c0a0;">🌿</span>
+    <span class="doodle" style="bottom:18px;right:14px;color:#a8c0a0;font-size:12px;">~</span>
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127.45</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">— 时薪 ¥22.37/h —</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:#f4f7ee;"></div><div class="swatch-label">薄荷</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#5a8070;"></div><div class="swatch-label">森林绿</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#c27a8a;"></div><div class="swatch-label">樱花粉</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#a8c0a0;"></div><div class="swatch-label">嫩叶</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#4a5e48;"></div><div class="swatch-label">主文字</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>像什么：</strong>Kakao 선물하기那张狗狗海报的绿色——草地感、国民 app 的清新感。<br><br>
+    <strong>为什么选它：</strong>绿色最"放松上班神经"。但纯绿会土气，所以 <strong>月累计用淡粉做跳色</strong>——像绿茵上开的小花，一下活了。
+  </div>
+</div>
+
+<!-- ============== 方案 C ============== -->
+<div class="scheme scheme-C">
+  <div class="scheme-name">C · 淡粉小猫</div>
+  <div class="scheme-mood">奶粉色 + 可可褐 · 甜而不腻</div>
+
+  <div class="widget-preview">
+    <span class="doodle" style="top:6px;left:14px;color:#d8b8ae;">♡</span>
+    <span class="doodle" style="bottom:18px;right:14px;color:#d8b8ae;font-size:12px;">✿</span>
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127.45</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">— 时薪 ¥22.37/h —</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:#fdf4f1;"></div><div class="swatch-label">奶粉</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#c8584a;"></div><div class="swatch-label">红丝绒</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#a07890;"></div><div class="swatch-label">紫丁香</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#d8b8ae;"></div><div class="swatch-label">浅陶土</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#6a4a42;"></div><div class="swatch-label">可可</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>像什么：</strong>Hello Kitty / 卡娜赫拉周边 app 的温柔粉底，但把纯粉降饱和成"奶粉"——不甜腻、不少女心爆棚。<br><br>
+    <strong>为什么选它：</strong>如果你喜欢"小女孩的日记本"那种感觉，这个最对味。月累计用紫丁香色，比全粉更雅致。
+  </div>
+</div>
+
+<!-- ============== 方案 D ============== -->
+<div class="scheme scheme-D">
+  <div class="scheme-name">D · 蓝天白云</div>
+  <div class="scheme-mood">雾蓝 + 落日橘跳色 · 文艺手账</div>
+
+  <div class="widget-preview">
+    <span class="doodle" style="top:6px;left:14px;color:#a0b8d0;">☁</span>
+    <span class="doodle" style="bottom:18px;right:14px;color:#a0b8d0;font-size:12px;">✦</span>
+    <div class="label">今天已挣 <span class="config-btn">⚙</span></div>
+    <div class="amount">¥127.45</div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">5h 42m</span></div>
+      <div class="info-row"><span class="info-label">距下班</span><span class="info-value">2h 18m</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">本月累计 <span class="month-amount">¥1,245</span></div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">已工作</span><span class="info-value">8天</span></div>
+      <div class="info-row"><span class="info-label">还剩</span><span class="info-value">14天</span></div>
+    </div>
+    <div class="status">— 时薪 ¥22.37/h —</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="swatch-chip" style="background:#f1f5f9;"></div><div class="swatch-label">天青</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#4a7090;"></div><div class="swatch-label">海蓝</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#d08858;"></div><div class="swatch-label">落日</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#a0b8d0;"></div><div class="swatch-label">淡云</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#425668;"></div><div class="swatch-label">主文字</div></div>
+  </div>
+
+  <div class="reason">
+    <strong>像什么：</strong>MUJI 文具店、日系手账本封面的淡蓝灰底。<br><br>
+    <strong>为什么选它：</strong>如果你桌面壁纸偏暗或偏丰富，蓝底 widget 融合度最好。月累计用落日橘跳色——冷底 + 暖跳，像傍晚的天空。
+  </div>
+</div>
+
+</div>
+
+<div style="margin-top:48px;padding:24px;background:rgba(255,255,255,0.65);border-radius:16px;max-width:900px;font-size:14px;line-height:1.8;font-family:'Patrick Hand';">
+  <strong style="font-family:'Caveat';font-size:20px;color:#4a3f36;">✦ 我的个人推荐</strong><br>
+  🥇 <strong>方案 A（奶油便签）</strong> — 最像你发的 O'feeling 猫咪 app 基底色，万搭、不挑桌面壁纸<br>
+  🥈 <strong>方案 B（薄荷牛奶）</strong> — 绿粉搭配最活泼童趣，像 Kakao 海报那只小狗<br>
+  🥉 <strong>方案 C（淡粉小猫）</strong> — 最温柔，适合你今天"上班好难捱"时抚慰自己<br>
+  <strong>方案 D（蓝天白云）</strong> — 最文艺，但童趣感最弱<br>
+  <br>
+  <strong style="color:#4a3f36;">字体用的是 Caveat（金额）+ Patrick Hand（数据）</strong>——真正的手写体，不是电脑字体加粗。<br><br>
+  告诉我选哪个，我把它装到你的真实 widget 里。
+</div>
+
+</body>
+</html>
