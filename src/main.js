@@ -42,7 +42,7 @@ function createWindow() {
   const { width, height } = screen.getPrimaryDisplay().workAreaSize;
 
   const winWidth = 240;
-  const winHeight = 140;
+  const winHeight = 180;
 
   const x = config.windowX ?? (width - winWidth - 24);
   const y = config.windowY ?? 60;
@@ -142,4 +142,10 @@ ipcMain.handle('save-config', (_e, newCfg) => {
   config = { ...config, ...newCfg };
   saveConfig(config);
   return config;
+});
+
+ipcMain.handle('resize', (_e, { width, height }) => {
+  if (!mainWindow) return;
+  const [x, y] = mainWindow.getPosition();
+  mainWindow.setBounds({ x, y, width, height });
 });
