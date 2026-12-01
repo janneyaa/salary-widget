@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out/
+.DS_Store
+*.log
+.env
+.env.local
+
+# 用户配置（含月薪，不进 git）
+config.json
+user-config.json
