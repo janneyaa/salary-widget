@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>Salary Widget</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="widget" id="widget">
+    <div class="drag-handle"></div>
+
+    <!-- 主视图 -->
+    <div class="main-view" id="mainView">
+      <div class="label">今天已挣</div>
+      <div class="amount today" id="todayAmount">¥0.0000</div>
+      <div class="sub-row">
+        <span class="sub-label">本月累计</span>
+        <span class="sub-value" id="monthAmount">¥0.00</span>
+      </div>
+      <div class="status" id="status">加载中...</div>
+    </div>
+
+    <!-- 配置视图 -->
+    <div class="config-view hidden" id="configView">
+      <label>
+        月薪（元）
+        <input type="number" id="salaryInput" min="0" step="100">
+      </label>
+      <label>
+        上班
+        <input type="time" id="workStartInput">
+      </label>
+      <label>
+        下班
+        <input type="time" id="workEndInput">
+      </label>
+      <label>
+        午休开始
+        <input type="time" id="lunchStartInput">
+      </label>
+      <label>
+        午休结束
+        <input type="time" id="lunchEndInput">
+      </label>
+      <div class="btn-row">
+        <button id="cancelBtn">取消</button>
+        <button id="saveBtn" class="primary">保存</button>
+      </div>
+    </div>
+
+    <button class="config-btn" id="configBtn" title="设置">⚙</button>
+  </div>
+
+  <script src="holidays.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
