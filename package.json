@@ -1,0 +1,20 @@
+{
+  "name": "salary-widget",
+  "version": "0.1.0",
+  "description": "桌面悬浮小组件，实时显示今天挣了多少钱",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "janneyaa",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}
