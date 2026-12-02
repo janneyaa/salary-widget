@@ -9,3 +9,6 @@ out/
 # 用户配置（含月薪，不进 git）
 config.json
 user-config.json
+
+# 图标生成中间产物
+assets/icon.iconset/
