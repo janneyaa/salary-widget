@@ -2,6 +2,18 @@
 
 本项目的版本变更记录，遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 规范，版本号遵循 [语义化版本 SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.4.0] - 2026-12-02
+
+### Added
+- 🤑 应用图标（流口水脸 + 米白圆角底 + 柔和阴影，macOS 标准风格）
+- 右上角 ✕ 关闭按钮（点击确认后彻底退出）
+- `npm run dist` 打包命令，生成 .dmg 可拖进 Applications
+- electron-builder 配置
+
+### Changed
+- `alwaysOnTop: true` → `false`：widget 不再强制置顶，其他窗口可以盖住它
+- 全屏应用时 widget 不再自动浮出
+
 ## [0.3.0] - 2026-12-01
 
 ### Changed
