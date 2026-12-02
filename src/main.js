@@ -54,7 +54,7 @@ function createWindow() {
     y,
     frame: false,
     transparent: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     resizable: false,
     skipTaskbar: true,
     hasShadow: false,
@@ -66,7 +66,7 @@ function createWindow() {
   });
 
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
-  mainWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  mainWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false });
 
   mainWindow.on('moved', () => {
     const [nx, ny] = mainWindow.getPosition();
@@ -148,4 +148,8 @@ ipcMain.handle('resize', (_e, { width, height }) => {
   if (!mainWindow) return;
   const [x, y] = mainWindow.getPosition();
   mainWindow.setBounds({ x, y, width, height });
+});
+
+ipcMain.handle('quit', () => {
+  app.quit();
 });
