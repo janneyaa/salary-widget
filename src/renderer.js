@@ -389,6 +389,11 @@ async function init() {
   document.getElementById('configBtn').addEventListener('click', showConfigView);
   document.getElementById('cancelBtn').addEventListener('click', showMainView);
   document.getElementById('saveBtn').addEventListener('click', saveConfigFromUI);
+  document.getElementById('closeBtn').addEventListener('click', () => {
+    if (confirm('确定退出 Salary Widget 吗？')) {
+      window.api.quit();
+    }
+  });
 
   window.api.onOpenConfig(() => showConfigView());
 }
